@@ -1,59 +1,19 @@
 <div class="login-container">
   <div class="login-card">
     <h2>Авторизація</h2>
-
     <form (ngSubmit)="onSubmit()" #loginForm="ngForm">
       <div class="form-group">
-        <label for="email">Email</label>
-        <input
-          type="email"
-          id="email"
-          name="email"
-          [(ngModel)]="credentials.email"
-          required
-          email
-          #email="ngModel"
-          class="form-control"
-          placeholder="Enter your email"
-        />
-        <div class="error-message" *ngIf="email.invalid && email.touched">
-          Будь ласка, введіть дійсну електронну адресу
-        </div>
+        <label>Email</label>
+        <input type="email" [(ngModel)]="credentials.email" name="email" required class="form-control">
       </div>
-
       <div class="form-group">
-        <label for="password">Password</label>
-        <input
-          type="password"
-          id="password"
-          name="password"
-          [(ngModel)]="credentials.password"
-          required
-          minlength="6"
-          #password="ngModel"
-          class="form-control"
-          placeholder="Enter your password"
-        />
-        <div class="error-message" *ngIf="password.invalid && password.touched">
-          Пароль має містити щонайменше 6 символів
-        </div>
+        <label>Password</label>
+        <input type="password" [(ngModel)]="credentials.password" name="password" required class="form-control">
       </div>
-
-      <div class="error-message" *ngIf="errorMessage">
-        {{ errorMessage }}
-      </div>
-
-      <button
-        type="submit"
-        [disabled]="loginForm.invalid || isLoading"
-        class="btn btn-primary"
-      >
+      <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+      <button type="submit" [disabled]="loginForm.invalid || isLoading" class="btn-primary">
         {{ isLoading ? 'Loading...' : 'Login' }}
       </button>
     </form>
-
-    <div class="register-link">
-      <p>Немає облікового запису? <a routerLink="/register">Зареєструватися</a></p>
-    </div>
   </div>
 </div>

@@ -1,0 +1,67 @@
+<div class="app-container">
+  <header class="header">
+    <div class="container">
+      <nav class="nav">
+        <a routerLink="/home" class="nav-link">Home</a>
+        <a href="#" class="nav-link">Value</a>
+        <a href="#" class="nav-link">OurCommunity</a>
+        <a routerLink="/tournaments" class="nav-link">Tournaments</a>
+        <a href="#" class="nav-link">MyTeam</a>
+        <a routerLink="/login" class="nav-link">Login</a>
+        <a href="#" class="nav-link user-name">Name</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="dashboard-cards">
+        <div class="card deadline-card">
+          <h3>Дедлайн завдання</h3>
+          <p class="deadline-text">Завершується сьогодні!</p>
+        </div>
+
+        <div class="card progress-card">
+          <h3>Прогрес завдань</h3>
+          <p class="progress-text">{{ getCompletedCount() }}/{{ getTotalTasks() }} tasks completed</p>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width.%]="(getCompletedCount()/getTotalTasks())*100"></div>
+          </div>
+        </div>
+
+        <div class="card rating-card">
+          <h3>Рейтинг команди</h3>
+          <p class="rating-text">#1 🏆</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h2>My Tasks</h2>
+          <a href="#" class="view-all">All →</a>
+        </div>
+        <div class="tasks-list">
+          <div *ngFor="let task of tasks" class="task-item">
+            <input type="checkbox" [checked]="task.completed" class="task-checkbox">
+            <span [class.completed]="task.completed" class="task-name">{{ task.name }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h2>My Tournaments</h2>
+          <a href="#" class="view-all">All →</a>
+        </div>
+        <div class="tournaments-grid">
+          <div *ngFor="let tournament of tournaments" class="tournament-card">
+            <h3 class="tournament-name">{{ tournament.name }}</h3>
+            <span class="status-badge" [class]="tournament.status">
+              {{ tournament.status === 'upcoming' ? 'Майбутній' : 'В процесі' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

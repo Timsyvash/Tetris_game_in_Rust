@@ -1,27 +1,12 @@
 import { Routes } from '@angular/router';
-import { AuthGuard } from './shared/guards/auth.guard';
+import { HomeComponent } from './pages/home/home.component';
+import { LoginComponent } from './pages/login/login.component';
+import { TournamentsComponent } from './pages/tournaments/tournaments.component';
 
 export const routes: Routes = [
-  {
-    path: 'login',
-    loadComponent: () => import('./pages/login/login.component').then(m => m.LoginComponent)
-  },
-  {
-    path: 'register',
-    loadComponent: () => import('./pages/register/register.component').then(m => m.RegisterComponent)
-  },
-  {
-    path: 'tournaments',
-    loadComponent: () => import('./pages/tournaments/tournaments.component').then(m => m.TournamentsComponent),
-    canActivate: [AuthGuard]
-  },
-  {
-    path: '',
-    redirectTo: '/tournaments',
-    pathMatch: 'full'
-  },
-  {
-    path: '**',
-    redirectTo: '/tournaments'
-  }
+  { path: '', redirectTo: '/home', pathMatch: 'full' },
+  { path: 'home', component: HomeComponent },
+  { path: 'login', component: LoginComponent },
+  { path: 'tournaments', component: TournamentsComponent },
+  { path: '**', redirectTo: '/home' }
 ];

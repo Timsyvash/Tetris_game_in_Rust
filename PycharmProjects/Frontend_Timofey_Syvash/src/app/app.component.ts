@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+  template: `
+    <div style="text-align: center; padding: 2rem;">
+      <h1>Frontend Timofey Syvash</h1>
+      <p>Angular проект успішно працює!</p>
+    </div>
+  `,
+  styleUrls: ['./app.component.css']
 })
-export class AppComponent {
-  title = 'frontend-in-programing';
-}
+export class AppComponent {}
